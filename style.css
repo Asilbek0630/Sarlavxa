@@ -1,0 +1,481 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+        
+        :root {
+            --primary-color: #f1683a;
+            --secondary-color: #1a1a2e;
+            --accent-color: #16213e;
+            --text-color: #eeeeee;
+            --transition-speed: 0.5s;
+            --transition-timing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header Styles */
+        header {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+        
+        nav a {
+            position: relative;
+            padding: 8px 0;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Carousel Container */
+        .carousel {
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            margin-top: -80px;
+        }
+        
+        /* List Items */
+        .carousel .list {
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+        
+        .carousel .list .item {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity var(--transition-speed) var(--transition-timing);
+            display: flex;
+            align-items: center;
+        }
+        
+        .carousel .list .item.active {
+            opacity: 1;
+            z-index: 10;
+        }
+        
+        .carousel .list .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: brightness(0.7);
+        }
+        
+        .carousel .list .item .content {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            max-width: 1200px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 0 50px;
+            color: #fff;
+            text-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+        
+        .carousel .list .item .author {
+            font-weight: 600;
+            letter-spacing: 4px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.2s;
+        }
+        
+        .carousel .list .item.active .author {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .carousel .list .item .title {
+            font-size: 5em;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 5px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease 0.4s;
+        }
+        
+        .carousel .list .item.active .title {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .carousel .list .item .topic {
+            font-size: 3.5em;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease 0.6s;
+        }
+        
+        .carousel .list .item.active .topic {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .carousel .list .item .des {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease 0.8s;
+        }
+        
+        .carousel .list .item.active .des {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .carousel .list .item .buttons {
+            display: flex;
+            gap: 15px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease 1s;
+        }
+        
+        .carousel .list .item.active .buttons {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .carousel .list .item .buttons button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .carousel .list .item .buttons button:first-child {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .carousel .list .item .buttons button:first-child:hover {
+            background-color: #e55a2b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(241, 104, 58, 0.4);
+        }
+        
+        .carousel .list .item .buttons button:last-child {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .carousel .list .item .buttons button:last-child:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* Thumbnail Styles */
+        .thumbnail {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+            padding: 0 20px;
+        }
+        
+        .thumbnail .item {
+            width: 150px;
+            height: 200px;
+            flex-shrink: 0;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0.7;
+            transform: scale(0.95);
+        }
+        
+        .thumbnail .item:hover {
+            opacity: 0.9;
+            transform: scale(1);
+        }
+        
+        .thumbnail .item.active {
+            opacity: 1;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .thumbnail .item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .thumbnail .item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .thumbnail .item .content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+        }
+        
+        .thumbnail .item .content .title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .thumbnail .item .content .description {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        /* Arrows */
+        .arrows {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 100;
+            transform: translateY(-50%);
+        }
+        
+        .arrows button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .arrows button:hover {
+            background-color: var(--primary-color);
+            transform: scale(1.1);
+        }
+        
+        /* Progress Bar */
+        .progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: rgba(255, 255, 255, 0.2);
+            z-index: 100;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--primary-color);
+            transition: width 0.1s linear;
+        }
+        
+        /* Indicators */
+        .indicators {
+            position: absolute;
+            bottom: 220px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+        
+        .indicators .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .indicators .indicator.active {
+            background-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+        
+        /* Responsive Design */
+        @media screen and (max-width: 1024px) {
+            .carousel .list .item .content {
+                padding: 0 30px;
+            }
+            
+            .carousel .list .item .title {
+                font-size: 4em;
+            }
+            
+            .carousel .list .item .topic {
+                font-size: 2.5em;
+            }
+            
+            .thumbnail .item {
+                width: 120px;
+                height: 160px;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .carousel .list .item .content {
+                padding: 0 20px;
+                text-align: center;
+            }
+            
+            .carousel .list .item .title {
+                font-size: 3em;
+            }
+            
+            .carousel .list .item .topic {
+                font-size: 2em;
+            }
+            
+            .carousel .list .item .des {
+                font-size: 14px;
+            }
+            
+            .thumbnail {
+                bottom: 30px;
+            }
+            
+            .thumbnail .item {
+                width: 100px;
+                height: 140px;
+            }
+            
+            .indicators {
+                bottom: 180px;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .carousel .list .item .title {
+                font-size: 2.5em;
+            }
+            
+            .carousel .list .item .topic {
+                font-size: 1.8em;
+            }
+            
+            .carousel .list .item .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .carousel .list .item .buttons button {
+                width: 200px;
+                justify-content: center;
+            }
+            
+            .thumbnail {
+                display: none;
+            }
+            
+            .indicators {
+                bottom: 30px;
+            }
+        }
